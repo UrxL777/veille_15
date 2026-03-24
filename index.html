@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microservice IA — Veille Technologique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f4f4;
+      color: #111;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-title { font-size: 14px; font-weight: 700; color: #111; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500;
+      color: #666; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #0f766e; }
+
+    .hero {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 90px 40px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(15,118,110,0.2);
+      color: #2dd4bf;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #0d9488; }
+    .hero p {
+      font-size: 16px;
+      color: #999;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+    .hero-stack {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stack-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ccc;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 28px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .card-num {
+      background: #0f766e;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-header h2 { font-size: 17px; font-weight: 700; }
+
+    .card-body { padding: 28px; }
+    .card-body p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .card-body p:last-child { margin-bottom: 0; }
+    .card-body strong { color: #111; font-weight: 600; }
+
+    .highlight {
+      background: #f0fdfa;
+      border-left: 3px solid #0f766e;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #134e4a;
+      line-height: 1.75;
+    }
+
+    .highlight-red {
+      background: #fff1f2;
+      border-left: 3px solid #e11d48;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #9f1239;
+      line-height: 1.75;
+    }
+
+    .liste { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+    .liste li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.75;
+    }
+    .liste li::before {
+      content: "—";
+      color: #0f766e;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .liste-red li::before { color: #e11d48; }
+
+    .schema {
+      background: #111;
+      border-radius: 12px;
+      padding: 28px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .schema-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .schema-box {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ccc;
+      text-align: center;
+    }
+    .schema-box.accent {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+    .schema-box small {
+      display: block;
+      font-size: 10px;
+      color: #888;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+    .schema-box.accent small { color: #99f6e4; }
+    .schema-arr { color: #444; font-size: 18px; }
+    .schema-label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: #555;
+      margin-bottom: 16px;
+      letter-spacing: 0.1em;
+    }
+
+    .outils-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .outil-item {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .outil-item .outil-name {
+      font-size: 14px; font-weight: 700;
+      color: #111; margin-bottom: 6px;
+    }
+    .outil-item .outil-desc {
+      font-size: 13px; color: #555; line-height: 1.7;
+    }
+
+    .code-block {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #ccc;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .code-block .cm { color: #546e7a; font-style: italic; }
+    .code-block .kw { color: #c792ea; }
+    .code-block .fn { color: #82aaff; }
+    .code-block .str { color: #c3e88d; }
+    .code-block .dec { color: #ffcb6b; }
+
+    .projets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .projet-box {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 22px;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+    .projet-box:hover { border-color: #0f766e; }
+    .projet-title {
+      font-size: 14px; font-weight: 700;
+      color: #111; margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ebebeb;
+    }
+    .projet-desc { font-size: 13px; color: #555; line-height: 1.7; }
+
+    footer {
+      background: #111;
+      color: #555;
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+    }
+    footer span { color: #0d9488; }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px; }
+      .card-body { padding: 20px; }
+      .projets-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">Veille Technologique</div>
+  <ul class="nav-links">
+    <li><a href="#definition">Definition</a></li>
+    <li><a href="#importance">Importance</a></li>
+    <li><a href="#creer">Comment creer</a></li>
+    <li><a href="#utiliser">Comment utiliser</a></li>
+    <li><a href="#exemple">Exemple pratique</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Veille Technologique</div>
+  <h1>Microservice <span>IA</span></h1>
+  <p>Decouvrez comment construire des services IA independants, rapides et scalables avec Python, FastAPI et PyMySQL.</p>
+  <div class="hero-stack">
+    <span class="stack-badge">Python 3+</span>
+    <span class="stack-badge">FastAPI</span>
+    <span class="stack-badge">PyMySQL</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- 01 DEFINITION -->
+  <div class="card" id="definition">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <h2>Definition detaillee</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Un <strong>microservice</strong> est une petite application independante qui fait une seule chose tres bien. Au lieu de construire une grosse application qui fait tout, on decoupe le projet en plusieurs petits services qui communiquent entre eux via internet.
+      </p>
+      <p>
+        Un <strong>microservice IA</strong> c'est un microservice dont la mission principale est d'executer une tache d'intelligence artificielle : analyser une image, faire une prediction, classifier un texte, recommander un produit, etc. Il recoit une requete, applique son modele IA et renvoie le resultat.
+      </p>
+
+      <div class="highlight">
+        Imaginez un restaurant. Au lieu d'avoir un seul cuisinier qui fait tout (les entrees, les plats, les desserts), vous avez des specialistes : un pour les entrees, un pour les plats, un pour les desserts. Chacun fait sa partie independamment. C'est exactement le principe des microservices.
+      </div>
+
+      <p>Les trois outils de notre stack et leur role :</p>
+      <ul class="liste">
+        <li><span><strong>Python 3+ :</strong> le langage de programmation. C'est avec Python qu'on ecrit la logique du microservice et qu'on integre les modeles IA. Python est le langage le plus utilise en intelligence artificielle grace a ses nombreuses bibliotheques.</span></li>
+        <li><span><strong>FastAPI :</strong> le framework web qui cree l'API du microservice. Il recoit les requetes des autres applications, les traite et renvoie les resultats en JSON. FastAPI est l'un des frameworks Python les plus rapides au monde, il genere aussi automatiquement une documentation interactive.</span></li>
+        <li><span><strong>PyMySQL :</strong> la bibliotheque qui connecte le microservice a une base de donnees MySQL. Elle permet de sauvegarder les resultats des predictions, les historiques d'utilisation et toutes les donnees necessaires au fonctionnement du service.</span></li>
+      </ul>
+
+      <div class="schema">
+        <div class="schema-label">// ARCHITECTURE D'UN MICROSERVICE IA</div>
+        <div class="schema-flow">
+          <div class="schema-box">Application<small>client</small></div>
+          <div class="schema-arr">→</div>
+          <div class="schema-box accent">FastAPI<small>microservice IA</small></div>
+          <div class="schema-arr">→</div>
+          <div class="schema-box">Modele IA<small>prediction</small></div>
+          <div class="schema-arr">→</div>
+          <div class="schema-box">PyMySQL<small>base de donnees</small></div>
+        </div>
+      </div>
+
+      <p>
+        Ce qui rend un microservice IA different d'une application classique, c'est son <strong>independance totale</strong>. Il peut etre deploye, mis a jour ou remplace sans toucher au reste du projet. Si le microservice tombe en panne, seule sa fonctionnalite est affectee, pas tout le systeme.
+      </p>
+    </div>
+  </div>
+
+  <!-- 02 IMPORTANCE ET INCONVENIENTS -->
+  <div class="card" id="importance">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <h2>Importance et inconvenients</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Les microservices IA sont aujourd'hui au coeur de la plupart des grandes applications modernes. Comprendre leur importance permet de comprendre pourquoi toutes les grandes entreprises tech ont adopte cette architecture.
+      </p>
+
+      <p><strong>Pourquoi les microservices IA sont importants :</strong></p>
+      <ul class="liste">
+        <li><span><strong>Independance et flexibilite :</strong> chaque microservice fonctionne de facon autonome. On peut mettre a jour le microservice de detection de fraude sans toucher au microservice de recommandation. Cela permet des mises a jour frequentes sans risquer de casser tout le systeme.</span></li>
+        <li><span><strong>Scalabilite intelligente :</strong> si un seul service est tres sollicite, on peut l'agrandir sans toucher aux autres. Par exemple, si le microservice de traduction recoit beaucoup de requetes, on peut le dupliquer sur plusieurs serveurs sans changer quoi que ce soit aux autres services.</span></li>
+        <li><span><strong>Reutilisabilite :</strong> un microservice cree pour un projet peut etre reutilise dans un autre. Un microservice de detection de visages peut servir a la fois pour une application de securite et pour une application de photos, sans etre redeveloppe.</span></li>
+        <li><span><strong>Equipes independantes :</strong> dans une entreprise, chaque equipe peut developper, tester et deployer son microservice independamment des autres equipes. Cela accelere considerablement le developpement.</span></li>
+        <li><span><strong>Fiabilite accrue :</strong> si un microservice tombe en panne, les autres continuent de fonctionner normalement. Sur Netflix par exemple, si le microservice de recommandation plante, les videos continuent de se lire sans probleme.</span></li>
+      </ul>
+
+      <div class="highlight">
+        Netflix, Uber, Amazon et Spotify utilisent tous une architecture microservices. Netflix a par exemple plus de 700 microservices qui fonctionnent ensemble pour vous proposer votre experience de streaming. FastAPI est utilise en production par Microsoft, Uber et de nombreuses startups africaines.
+      </div>
+
+      <p><strong>Les inconvenients a connaitre :</strong></p>
+      <ul class="liste liste-red">
+        <li><span><strong>Complexite de gestion :</strong> plus on a de microservices, plus il est difficile de les gerer tous. Surveiller 50 microservices en meme temps demande des outils specialises et une bonne organisation d'equipe.</span></li>
+        <li><span><strong>Communication reseau :</strong> les microservices communiquent via internet, ce qui ajoute du temps de reponse par rapport a une application monolithique ou tout est dans le meme programme. Une mauvaise conception peut rendre le systeme lent.</span></li>
+        <li><span><strong>Difficulte pour les debutants :</strong> comprendre et mettre en place une architecture microservices demande plus de connaissances qu'une simple application. Ce n'est pas le bon choix pour un tout petit projet ou une application simple.</span></li>
+      </ul>
+
+      <div class="highlight-red">
+        Pour un etudiant ou un petit projet : commencez par une application classique. Passez aux microservices uniquement quand votre projet grandit et que vous avez besoin de plus de flexibilite et d'independance entre les composants.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 COMMENT CREER -->
+  <div class="card" id="creer">
+    <div class="card-header">
+      <div class="card-num">03</div>
+      <h2>Comment creer un microservice IA</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Creer un microservice IA avec Python, FastAPI et PyMySQL est plus simple qu'on ne le pense. Voici les etapes et le code pour creer un microservice de prediction de spam complet :
+      </p>
+
+      <ul class="liste">
+        <li><span><strong>Etape 1 — Installer les dependances :</strong> on installe FastAPI, PyMySQL et les autres outils necessaires avec pip.</span></li>
+        <li><span><strong>Etape 2 — Creer la connexion a la base de donnees :</strong> on configure PyMySQL pour se connecter a MySQL et sauvegarder les resultats.</span></li>
+        <li><span><strong>Etape 3 — Creer les routes FastAPI :</strong> on definit les endpoints que les autres applications peuvent appeler pour utiliser notre microservice.</span></li>
+        <li><span><strong>Etape 4 — Integrer le modele IA :</strong> on charge le modele IA et on l'utilise dans les routes pour faire les predictions.</span></li>
+        <li><span><strong>Etape 5 — Lancer et tester :</strong> on demarre le serveur et on teste les routes via la documentation automatique de FastAPI.</span></li>
+      </ul>
+
+      <p><strong>Installation des dependances :</strong></p>
+
+      <div class="code-block">
+        <span class="cm"># Dans le terminal, installer les dependances</span><br>
+        pip install fastapi uvicorn pymysql scikit-learn
+      </div>
+
+      <p><strong>Structure du microservice complet :</strong></p>
+
+      <div class="code-block">
+        <span class="cm"># fichier : main.py</span><br><br>
+        <span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI<br>
+        <span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel<br>
+        <span class="kw">import</span> pymysql<br>
+        <span class="kw">import</span> pickle<br><br>
+        <span class="cm"># Creer l'application FastAPI</span><br>
+        app = <span class="fn">FastAPI</span>(title=<span class="str">"Microservice IA - Detection de spam"</span>)<br><br>
+        <span class="cm"># Connexion a la base de donnees MySQL via PyMySQL</span><br>
+        <span class="kw">def</span> <span class="fn">get_connexion</span>():<br>
+        &nbsp;&nbsp;<span class="kw">return</span> pymysql.<span class="fn">connect</span>(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;host=<span class="str">"localhost"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;user=<span class="str">"root"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;password=<span class="str">"ton_mot_de_passe"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;database=<span class="str">"microservice_db"</span><br>
+        &nbsp;&nbsp;)<br><br>
+        <span class="cm"># Charger le modele IA entraine</span><br>
+        <span class="kw">with</span> <span class="fn">open</span>(<span class="str">"modele_spam.pkl"</span>, <span class="str">"rb"</span>) <span class="kw">as</span> f:<br>
+        &nbsp;&nbsp;modele = pickle.<span class="fn">load</span>(f)<br><br>
+        <span class="cm"># Definir le format des donnees recues</span><br>
+        <span class="kw">class</span> <span class="fn">TexteEntree</span>(BaseModel):<br>
+        &nbsp;&nbsp;texte: str<br><br>
+        <span class="cm"># Route principale de prediction</span><br>
+        <span class="dec">@app.post</span>(<span class="str">"/predire"</span>)<br>
+        <span class="kw">def</span> <span class="fn">predire_spam</span>(donnees: TexteEntree):<br><br>
+        &nbsp;&nbsp;<span class="cm"># Faire la prediction avec le modele IA</span><br>
+        &nbsp;&nbsp;resultat = modele.<span class="fn">predict</span>([donnees.texte])[<span class="str">0</span>]<br>
+        &nbsp;&nbsp;est_spam = <span class="fn">bool</span>(resultat)<br><br>
+        &nbsp;&nbsp;<span class="cm"># Sauvegarder le resultat dans MySQL via PyMySQL</span><br>
+        &nbsp;&nbsp;conn = <span class="fn">get_connexion</span>()<br>
+        &nbsp;&nbsp;cursor = conn.<span class="fn">cursor</span>()<br>
+        &nbsp;&nbsp;cursor.<span class="fn">execute</span>(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"INSERT INTO predictions (texte, est_spam) VALUES (%s, %s)"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;(donnees.texte, est_spam)<br>
+        &nbsp;&nbsp;)<br>
+        &nbsp;&nbsp;conn.<span class="fn">commit</span>()<br>
+        &nbsp;&nbsp;conn.<span class="fn">close</span>()<br><br>
+        &nbsp;&nbsp;<span class="kw">return</span> {<span class="str">"texte"</span>: donnees.texte, <span class="str">"est_spam"</span>: est_spam}<br><br>
+        <span class="cm"># Route de verification que le service fonctionne</span><br>
+        <span class="dec">@app.get</span>(<span class="str">"/sante"</span>)<br>
+        <span class="kw">def</span> <span class="fn">verification</span>():<br>
+        &nbsp;&nbsp;<span class="kw">return</span> {<span class="str">"statut"</span>: <span class="str">"Le microservice fonctionne"</span>}
+      </div>
+
+      <p><strong>Lancer le microservice :</strong></p>
+
+      <div class="code-block">
+        <span class="cm"># Dans le terminal</span><br>
+        uvicorn main:app --reload<br><br>
+        <span class="cm"># Le microservice est maintenant accessible ici :</span><br>
+        <span class="cm"># http://localhost:8000</span><br><br>
+        <span class="cm"># Documentation automatique generee par FastAPI :</span><br>
+        <span class="cm"># http://localhost:8000/docs</span>
+      </div>
+
+      <div class="highlight">
+        Un des grands avantages de FastAPI : il genere automatiquement une documentation interactive a l'adresse /docs. On peut tester toutes les routes directement dans le navigateur sans ecrire une seule ligne de code supplementaire.
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 COMMENT UTILISER -->
+  <div class="card" id="utiliser">
+    <div class="card-header">
+      <div class="card-num">04</div>
+      <h2>Comment utiliser un microservice IA</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Une fois le microservice lance, n'importe quelle application peut l'utiliser en lui envoyant des requetes HTTP. Voici comment l'appeler depuis differents endroits :
+      </p>
+
+      <p><strong>Depuis une autre application Python :</strong></p>
+
+      <div class="code-block">
+        <span class="kw">import</span> requests<br><br>
+        <span class="cm"># Envoyer un texte au microservice pour analyse</span><br>
+        reponse = requests.<span class="fn">post</span>(<br>
+        &nbsp;&nbsp;<span class="str">"http://localhost:8000/predire"</span>,<br>
+        &nbsp;&nbsp;json={<span class="str">"texte"</span>: <span class="str">"Gagnez 1 million FCFA maintenant !"</span>}<br>
+        )<br><br>
+        <span class="cm"># Afficher le resultat</span><br>
+        resultat = reponse.<span class="fn">json</span>()<br>
+        <span class="fn">print</span>(resultat)<br>
+        <span class="cm"># Resultat : {"texte": "Gagnez 1 million...", "est_spam": true}</span>
+      </div>
+
+      <p><strong>Depuis un bot Telegram en Python :</strong></p>
+
+      <div class="code-block">
+        <span class="kw">import</span> requests<br><br>
+        <span class="kw">async def</span> <span class="fn">analyser_message</span>(update, context):<br>
+        &nbsp;&nbsp;message = update.message.text<br><br>
+        &nbsp;&nbsp;<span class="cm"># Appeler le microservice IA</span><br>
+        &nbsp;&nbsp;reponse = requests.<span class="fn">post</span>(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"http://localhost:8000/predire"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;json={<span class="str">"texte"</span>: message}<br>
+        &nbsp;&nbsp;)<br>
+        &nbsp;&nbsp;resultat = reponse.<span class="fn">json</span>()<br><br>
+        &nbsp;&nbsp;<span class="kw">if</span> resultat[<span class="str">"est_spam"</span>]:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> update.message.<span class="fn">reply_text</span>(<span class="str">"Ce message est un spam !"</span>)<br>
+        &nbsp;&nbsp;<span class="kw">else</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> update.message.<span class="fn">reply_text</span>(<span class="str">"Ce message est legitime."</span>)
+      </div>
+
+      <p>Les principales plateformes d'hebergement pour deployer le microservice en ligne :</p>
+      <div class="outils-list">
+        <div class="outil-item">
+          <div class="outil-name">Railway — Recommande pour debuter</div>
+          <div class="outil-desc">Ideal pour deployer un microservice FastAPI en ligne gratuitement. On connecte son GitHub, on choisit le fichier main.py et le microservice est en ligne en quelques minutes. Supporte Python nativement.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">Render — Gratuit avec plan free</div>
+          <div class="outil-desc">Alternative solide a Railway. Permet de deployer des applications FastAPI avec une base de donnees MySQL incluse. Tres bien pour les projets d'etudiants et les petits projets professionnels.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">Docker — Pour les environnements avances</div>
+          <div class="outil-desc">Permet d'empaqueter le microservice et toutes ses dependances dans un conteneur portable. Le microservice fonctionne de facon identique sur tous les serveurs, peu importe leur configuration.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 EXEMPLE PRATIQUE -->
+  <div class="card" id="exemple">
+    <div class="card-header">
+      <div class="card-num">05</div>
+      <h2>Exemple pratique</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Voici des exemples concrets de microservices IA que vous pouvez construire avec Python, FastAPI et PyMySQL :
+      </p>
+      <div class="projets-grid">
+        <div class="projet-box">
+          <div class="projet-title">Microservice de detection de spam</div>
+          <div class="projet-desc">Un service qui recoit un texte via FastAPI, le soumet a un modele de classification entraine avec Scikit-learn et renvoie si c'est un spam ou non. Les resultats sont sauvegardes dans MySQL via PyMySQL pour analyse ulterieure.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Microservice de recommandation de chiens</div>
+          <div class="projet-desc">Un service qui recoit les preferences d'un client (experience, espace, budget) et renvoie la race de chien la plus adaptee. Parfait pour integrer dans le bot Telegram de la boutique Gardiens d'Elite.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Microservice d'analyse de sentiment</div>
+          <div class="projet-desc">Un service qui analyse des avis clients et determine si le sentiment est positif, negatif ou neutre. Utilise par les entreprises pour analyser automatiquement des milliers d'avis sans intervention humaine.</div>
+        </div>
+        <div class="projet-box">
+          <div class="projet-title">Microservice de prediction de prix</div>
+          <div class="projet-desc">Un service qui recoit les caracteristiques d'un bien ou produit et predit son prix ideal. Utile pour les agences immobilieres d'Abidjan ou les commercants qui veulent fixer des prix optimaux.</div>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top: 24px;">
+        Le microservice le plus simple et le plus rapide a construire pour commencer est le <strong>microservice de detection de spam</strong>. En moins de 2 heures avec Python, FastAPI et Scikit-learn, vous avez un service fonctionnel, documente et pret a etre integre dans n'importe quelle application.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Veille Technologique — <span>Microservice IA : Python + FastAPI + PyMySQL</span> — Simplon Cote d'Ivoire
+</footer>
+
+</body>
+</html>
